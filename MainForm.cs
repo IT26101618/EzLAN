@@ -74,7 +74,7 @@ public class MainForm : Form
         titleLabel.Anchor = AnchorStyles.Left;
         header.Controls.Add(titleLabel, 0, 0);
 
-        var coffeeBtn = new BlackButton("Buy me a coffee")
+        var coffeeBtn = new BlackButton("Buy me a coffee?")
         {
             Font = new Font("Segoe UI", 9f),
             MinimumSize = new Size(0, 28),
