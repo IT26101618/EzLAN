@@ -59,7 +59,33 @@ public class MainForm : Form
         _table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
         root.Controls.Add(_table);
 
-        AddRow(MakeLabel("EzLAN", Theme.Title, new Padding(0, 0, 0, 0)));
+        var header = new TableLayoutPanel
+        {
+            ColumnCount = 2,
+            RowCount = 1,
+            AutoSize = true,
+            BackColor = Color.Transparent,
+            Margin = new Padding(0)
+        };
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        header.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+
+        var titleLabel = MakeLabel("EzLAN", Theme.Title, new Padding(0));
+        titleLabel.Anchor = AnchorStyles.Left;
+        header.Controls.Add(titleLabel, 0, 0);
+
+        var coffeeBtn = new BlackButton("Buy me a coffee")
+        {
+            Font = new Font("Segoe UI", 9f),
+            MinimumSize = new Size(0, 28),
+            Padding = new Padding(10, 2, 10, 2),
+            Margin = new Padding(0, 6, 0, 0),
+            Anchor = AnchorStyles.Top | AnchorStyles.Right
+        };
+        coffeeBtn.Click += BtnCoffee_Click;
+        header.Controls.Add(coffeeBtn, 1, 0);
+
+        AddRow(header);
         AddRow(MakeLabel("Share folders between the PCs on your home network. One click.", Theme.Normal, new Padding(0, 0, 0, 4)));
 
         // --- Share a folder ---
@@ -252,6 +278,12 @@ public class MainForm : Form
     // ------------------------------------------------------------------
     // Button handlers
     // ------------------------------------------------------------------
+
+    void BtnCoffee_Click(object sender, EventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo(Config.SupportUrl) { UseShellExecute = true }); }
+        catch (Exception ex) { Log("Could not open link: " + ex.Message); }
+    }
 
     void BtnSelect_Click(object sender, EventArgs e)
     {

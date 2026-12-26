@@ -13,4 +13,7 @@ public static class Config
 
     // Description stamped on every share this app creates.
     public const string ShareTag = "EzLAN";
+
+    // Support link opened by the "Buy me a coffee" button.
+    public const string SupportUrl = "https://www.patreon.com/SansinduDasanayaka/posts/buy-me-coffee-179426507?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link";
 }
